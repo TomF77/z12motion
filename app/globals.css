@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --editor-bg: #0a0a0a;
+  --editor-surface: #141414;
+  --editor-border: #262626;
+  --editor-hover: #1f1f1f;
+  --editor-active: #2a2a2a;
+
+  --accent-primary: #5FD3BC;
+  --accent-secondary: #FFD700;
+
+  --track-video1: #3B82F6;
+  --track-video2: #8B5CF6;
+  --track-audio1: #22C55E;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background-color: var(--editor-bg);
+  color: #f0f0f0;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--editor-surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--editor-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #404040;
+}
+
+/* Timeline canvas cursor */
+.timeline-canvas {
+  cursor: default;
+}
+
+.timeline-canvas.grabbing {
+  cursor: grabbing;
+}
+
+.timeline-canvas.grab {
+  cursor: grab;
+}
+
+/* Clip dragging styles */
+.clip-dragging {
+  opacity: 0.7;
+  cursor: grabbing;
+}
+
+/* Panel resize handles */
+.resize-handle {
+  background: transparent;
+  transition: background 0.2s;
+}
+
+.resize-handle:hover {
+  background: var(--accent-primary);
+}
+
+/* Agent chat bubbles */
+.chat-bubble {
+  @apply rounded-lg p-3 max-w-[85%];
+}
+
+.chat-bubble.user {
+  @apply bg-accent-primary/20 ml-auto;
+}
+
+.chat-bubble.assistant {
+  @apply bg-editor-surface border border-editor-border;
+}
+
+/* Loading spinner */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+/* Playhead animation */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.playhead-indicator {
+  animation: pulse 1s ease-in-out infinite;
+}
